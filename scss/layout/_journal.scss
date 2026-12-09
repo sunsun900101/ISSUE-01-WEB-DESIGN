@@ -9,8 +9,12 @@
         background-size: cover;
         background-position: 50% 75%;
 
-        // 視差效果
-        background-attachment: fixed;
+         background-attachment: scroll;
+
+
+        @media (min-width: 768px) {
+            background-attachment: fixed;
+        }
     }
 
     .journal-content{

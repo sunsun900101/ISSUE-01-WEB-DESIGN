@@ -2696,7 +2696,12 @@ nav .nav-list {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: 50% 75%;
-  background-attachment: fixed;
+  background-attachment: scroll;
+}
+@media (min-width: 768px) {
+  .journal-section .journal-banner {
+    background-attachment: fixed;
+  }
 }
 .journal-section .journal-content {
   min-height: 50rem;
@@ -2833,6 +2838,7 @@ nav .nav-list {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
+  overflow-x: clip;
 }
 .post-section .post-content .row {
   max-width: 100%;
@@ -2879,6 +2885,12 @@ nav .nav-list {
 .post-section .post-content .col-img:hover {
   -webkit-transform: scale(1.1025);
           transform: scale(1.1025);
+}
+@media (max-width: 767px) {
+  .post-section .post-content .col-img:hover {
+    -webkit-transform: none;
+            transform: none;
+  }
 }
 
 footer {

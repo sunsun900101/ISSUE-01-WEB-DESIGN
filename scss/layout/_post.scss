@@ -24,6 +24,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        overflow-x: clip;
 
         .row {
             max-width: 100%;
@@ -60,6 +61,12 @@
 
             &:hover{
                 transform: scale(1.1025);
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .col-img:hover {
+                transform: none;
             }
         }
     }

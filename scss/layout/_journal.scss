@@ -1,0 +1,101 @@
+.journal-section{
+    padding-block: 10rem;
+
+    .journal-banner {
+        aspect-ratio: 1440 / 480;
+
+        background-image: url("../images/journal-banner.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: 50% 75%;
+
+        // 視差效果
+        background-attachment: fixed;
+    }
+
+    .journal-content{
+        min-height: 50rem;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+
+
+        .journal-text{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+
+            padding: min(5rem, 9.5rem);
+            box-shadow: -4px 8px 16px #00000066;
+            transform: rotate(5deg);
+
+
+            transform-origin: center top;
+
+            position: relative;
+
+            // WOW.js 觸發後開始持續擺動
+            &.animate__animated {
+                animation: journal-sway 1.5s ease-in-out infinite alternate;
+            }
+        }
+
+        @keyframes journal-sway {
+            from {
+                transform: rotate(-4.5deg);
+            }
+
+            to {
+                transform: rotate(9deg);
+            }
+        }
+
+        .masking-tape{
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            width: clamp(9rem, 15vw, 10rem);
+            transform: translateX(-50%) rotate(5deg);
+        }
+
+        h2{
+            text-align: center;
+            text-shadow: 2px 4px 8px #00000088;
+        }
+        p{
+            text-shadow: 2px 4px 8px #00000088;
+        }
+    }
+
+
+    .svg-draw {
+        position: absolute;
+        right: 0;
+        display: block;
+
+        width: min(100%, 346px);
+        height: auto;
+
+        margin-inline: auto;
+
+        // 初始狀態：隱藏
+        .draw-mask {
+            stroke-dasharray: 1 1;
+            stroke-dashoffset: 1;
+
+            // 控制描繪與反向收回速度
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        // 進入畫面：完成描繪
+        &.is-visible {
+
+            .draw-mask {
+                stroke-dashoffset: 0;
+            }
+        }
+    }
+}

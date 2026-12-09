@@ -1,0 +1,95 @@
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="100"
+  height="100"
+  viewBox="0 0 100 100"
+>
+  <defs>
+
+    <!-- PAPER TEXTURE -->
+    <filter
+      id="paperTexture"
+      x="0%"
+      y="0%"
+      width="100%"
+      height="100%"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.04"
+        numOctaves="6"
+        stitchTiles="stitch"
+        result="paperNoise"
+      />
+
+      <feDiffuseLighting
+        in="paperNoise"
+        lighting-color="#ffffff"
+        surfaceScale="1"
+        result="paperLight"
+      >
+        <feDistantLight
+          azimuth="45"
+          elevation="40"
+        />
+      </feDiffuseLighting>
+
+      <feFlood
+        flood-color="#f7f5f0"
+        result="paperColor"
+      />
+
+      <feBlend
+        in="paperColor"
+        in2="paperLight"
+        mode="multiply"
+        result="paperBase"
+      />
+
+      <!-- FINE NOISE -->
+      <feTurbulence
+        type="turbulence"
+        baseFrequency="0.85"
+        numOctaves="5"
+        stitchTiles="stitch"
+        result="fineNoise"
+      />
+
+      <feColorMatrix
+        in="fineNoise"
+        type="saturate"
+        values="0"
+        result="grayNoise"
+      />
+
+      <!-- CONTROL NOISE OPACITY -->
+      <feComponentTransfer
+        in="grayNoise"
+        result="softNoise"
+      >
+        <feFuncA
+          type="table"
+          tableValues="0 0.10"
+        />
+      </feComponentTransfer>
+
+      <!-- COMBINE TEXTURE + NOISE -->
+      <feBlend
+        in="paperBase"
+        in2="softNoise"
+        mode="soft-light"
+      />
+
+    </filter>
+
+  </defs>
+
+  <rect
+    width="100"
+    height="100"
+    fill="#f7f5f0"
+    filter="url(#paperTexture)"
+  />
+
+</svg>

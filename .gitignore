@@ -1,0 +1,124 @@
+# ==========================================
+# Dependencies（套件依賴）
+# ==========================================
+node_modules/
+
+
+# ==========================================
+# Environment Variables（環境變數、機密資訊）
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Apps Script clasp OAuth credentials (project settings in .clasp.json are not secrets).
+.clasprc.json
+
+# Supabase CLI local project cache and branch state; keep migrations and config.toml.
+/supabase/.temp/
+/supabase/.branches/
+
+
+# ==========================================
+# Build Outputs（編譯與打包產物）
+# ==========================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+coverage/
+
+
+# ==========================================
+# Logs（日誌檔案）
+# ==========================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# ==========================================
+# Cache（快取檔案）
+# ==========================================
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.sass-cache/
+.eslintcache
+*.tsbuildinfo
+
+
+# ==========================================
+# macOS（系統產生的檔案）
+# ==========================================
+.DS_Store
+._*
+.AppleDouble/
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+
+# ==========================================
+# Windows（系統產生的檔案）
+# ==========================================
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+
+# ==========================================
+# IDE / Editor（編輯器設定）
+# ==========================================
+
+.idea/
+.vscode/
+
+*.swp
+*.swo
+*~
+
+
+# ==========================================
+# Temporary Files（暫存檔案）
+# ==========================================
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.orig
+
+
+# ==========================================
+# Local Configuration（本機設定）
+# ==========================================
+*.local
+
+# Local project notes（僅留本機，不提交到 GitHub）
+/README.md
+
+
+# ==========================================
+# User Uploads（使用者上傳檔案）
+# ==========================================
+uploads/
+temp-images/
+
+
+# ==========================================
+# Source Maps（建置可重建，不提交生成檔）
+# ==========================================
+*.map

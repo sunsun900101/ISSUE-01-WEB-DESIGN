@@ -1,0 +1,32 @@
+$font-primary: "Bacasime Antique", "Noto Serif TC", serif;
+$font-secondary: "Great Vibes", cursive;
+
+// Body
+body {
+    font-family: $font-primary;
+    color: var(--color-text-primary);
+}
+
+.font-post{
+    font-family: $font-secondary;
+    color: var(--color-text-secondary);
+}
+
+// Heading & NavBarText
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    font-size: 1.25rem;
+    line-height: 2;
+    margin: 0;
+}
+
+// Paragraph
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}

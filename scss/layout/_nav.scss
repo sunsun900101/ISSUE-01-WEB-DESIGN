@@ -1,0 +1,12 @@
+nav{
+    padding-block: 10rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .nav-list{
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+    }
+}

@@ -9,7 +9,7 @@
         background-size: cover;
         background-position: 50% 75%;
 
-         background-attachment: scroll;
+        background-attachment: scroll;
 
 
         @media (min-width: 768px) {
@@ -32,7 +32,7 @@
             justify-content: center;
             gap: 2rem;
 
-            padding: min(5rem, 9.5rem);
+            padding: min(3rem, 3.5rem);
             box-shadow: -4px 8px 16px #00000066;
             transform: rotate(5deg);
 
@@ -45,6 +45,10 @@
             &.animate__animated {
                 animation: journal-sway 1.5s ease-in-out infinite alternate;
             }
+        }
+         @media (min-width: 768px) {
+            padding: min(5rem, 9.5rem);
+            
         }
 
         @keyframes journal-sway {

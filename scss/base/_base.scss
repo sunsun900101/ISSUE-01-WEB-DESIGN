@@ -54,6 +54,13 @@
 // BODY
 // ==================================
 
+// Keep animated and transformed elements from creating a horizontal page scroll.
+// `hidden` is retained as a fallback for browsers without `clip` support.
+html{
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
 body{
     min-height: 100svh;
 

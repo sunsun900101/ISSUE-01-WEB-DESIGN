@@ -24,10 +24,19 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        width: 100%;
+
+        // Fallback first for browsers that do not support `clip`.
+        overflow-x: hidden;
         overflow-x: clip;
 
         .row {
+            // Bootstrap rows use negative horizontal margins for gutters. This
+            // composition has no gutters, so remove them to keep it in bounds.
+            width: 100%;
             max-width: 100%;
+            margin-inline: 0;
+            --bs-gutter-x: 0;
             flex-wrap: nowrap;
             justify-content: center;
         }
